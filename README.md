@@ -2,6 +2,7 @@
 
 Aplicação web feita com HTML, CSS e JavaScript puro para avaliar a força de senhas e gerar sugestões mais seguras.
 
+Acesse: https://rakhdimas.github.io/verificador-de-senhas/
 ## Funcionalidades
 
 ### Verificador de força
