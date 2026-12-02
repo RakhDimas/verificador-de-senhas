@@ -181,6 +181,11 @@ input:focus {
   color: var(--cor-texto);
 }
 
+.botao-icone.ativo {
+  color: var(--cor-primaria);
+  background: #eceefb;
+}
+
 .botao-icone svg {
   width: 1.3rem;
   height: 1.3rem;

@@ -106,12 +106,12 @@ function inteiroAleatorio(maximo) {
   return valores[0] % maximo;
 }
 
-function caractereAleatorio(conjunto) {
-  return conjunto[inteiroAleatorio(conjunto.length)];
+function escolherAleatorio(lista) {
+  return lista[inteiroAleatorio(lista.length)];
 }
 
 function sequenciaAleatoria(conjunto, tamanho) {
-  return Array.from({ length: tamanho }, () => caractereAleatorio(conjunto)).join("");
+  return Array.from({ length: tamanho }, () => escolherAleatorio(conjunto)).join("");
 }
 
 function embaralhar(texto) {
@@ -126,21 +126,17 @@ function embaralhar(texto) {
 /* Sugestão de senhas */
 const substituicoes = { a: "@", o: "0", e: "3", i: "1", s: "$" };
 
+const animais = ["Tigre", "Lobo", "Gato", "Coruja", "Panda", "Tubarao", "Falcao", "Raposa", "Urso", "Leao", "Pinguim", "Dragao"];
+const verbos = ["Ama", "Come", "Pula", "Voa", "Canta", "Danca", "Corre", "Sonha", "Chuta", "Desenha"];
+const coisas = ["Pizza", "Lua", "Cafe", "Foguete", "Violao", "Chuva", "Bola", "Trovao", "Estrela", "Pipoca", "Guitarra", "Cometa"];
+
+function numeroAleatorio(digitos) {
+  return sequenciaAleatoria("0123456789", digitos);
+}
+
 function substituirCaracteres(palavra) {
   return [...palavra]
     .map((letra) => substituicoes[letra.toLowerCase()] ?? letra)
-    .join("");
-}
-
-function alternarMaiusculas(palavra) {
-  return [...palavra]
-    .map((letra, indice) => (indice % 2 === 0 ? letra.toUpperCase() : letra.toLowerCase()))
-    .join("");
-}
-
-function maiusculasAleatorias(palavra) {
-  return [...palavra]
-    .map((letra) => (inteiroAleatorio(2) ? letra.toUpperCase() : letra.toLowerCase()))
     .join("");
 }
 
@@ -148,73 +144,29 @@ function capitalizar(palavra) {
   return palavra.charAt(0).toUpperCase() + palavra.slice(1).toLowerCase();
 }
 
-function substituirAlgumas(palavra) {
-  let jaSubstituiu = false;
-  return [...palavra]
-    .map((letra) => {
-      const troca = substituicoes[letra.toLowerCase()];
-      if (troca && (!jaSubstituiu || inteiroAleatorio(2))) {
-        jaSubstituiu = true;
-        return troca;
-      }
-      return letra;
-    })
-    .join("");
-}
-
 function limparPalavra(palavra) {
   return palavra
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/\s+/g, "");
+    .replace(/[^A-Za-z0-9]/g, "");
 }
 
 const modelosDeSugestao = [
-  (palavra) =>
-    capitalizar(substituirCaracteres(palavra)) +
-    caractereAleatorio(simbolos) +
-    sequenciaAleatoria(numeros, 2),
-  (palavra) =>
-    substituirCaracteres(alternarMaiusculas(palavra)) +
-    caractereAleatorio(simbolos) +
-    sequenciaAleatoria(numeros, 4),
-  (palavra) =>
-    sequenciaAleatoria(numeros, 2) +
-    caractereAleatorio(simbolos) +
-    maiusculasAleatorias(substituirAlgumas(palavra)) +
-    caractereAleatorio(simbolos) +
-    sequenciaAleatoria(letrasMaiusculas, 1) +
-    sequenciaAleatoria(numeros, 2),
-  (palavra) =>
-    sequenciaAleatoria(letrasMinusculas + letrasMaiusculas, 3) +
-    caractereAleatorio(simbolos) +
-    maiusculasAleatorias(palavra) +
-    caractereAleatorio(simbolos) +
-    sequenciaAleatoria(numeros, 3) +
-    sequenciaAleatoria(letrasMaiusculas + letrasMinusculas, 3),
-  (palavra) =>
-    embaralhar(
-      sequenciaAleatoria(letrasMaiusculas, 2) +
-      sequenciaAleatoria(letrasMinusculas, 2) +
-      sequenciaAleatoria(numeros, 3) +
-      sequenciaAleatoria(simbolos, 3)
-    ) +
-    caractereAleatorio(simbolos) +
-    maiusculasAleatorias(substituirAlgumas(palavra).slice(0, 4))
+  (nome) =>
+    nome + escolherAleatorio(verbos) + escolherAleatorio(coisas) + escolherAleatorio(simbolos) + numeroAleatorio(2),
+  (nome) =>
+    escolherAleatorio(animais) + "." + nome + "." + escolherAleatorio(coisas) + escolherAleatorio(simbolos) + numeroAleatorio(3),
+  (nome) =>
+    substituirCaracteres(nome) + escolherAleatorio(simbolos) + escolherAleatorio(animais) + numeroAleatorio(4),
+  (nome) =>
+    escolherAleatorio(coisas) + escolherAleatorio(simbolos) + nome.toLowerCase() + escolherAleatorio(simbolos) + escolherAleatorio(animais) + numeroAleatorio(2),
+  (nome) =>
+    nome.charAt(0) + escolherAleatorio(animais) + escolherAleatorio(verbos) + escolherAleatorio(coisas) + escolherAleatorio(simbolos) + numeroAleatorio(3)
 ];
 
 function gerarSugestoes(palavraBase) {
-  const palavra = limparPalavra(palavraBase);
-  const sugestoes = new Set();
-  let tentativas = 0;
-
-  while (sugestoes.size < modelosDeSugestao.length && tentativas < 50) {
-    const modelo = modelosDeSugestao[sugestoes.size];
-    sugestoes.add(modelo(palavra));
-    tentativas++;
-  }
-
-  return [...sugestoes];
+  const nome = capitalizar(limparPalavra(palavraBase));
+  return modelosDeSugestao.map((modelo) => modelo(nome));
 }
 
 function exibirSugestoes(sugestoes) {
@@ -258,8 +210,8 @@ function aoGerarSugestoes(evento) {
   evento.preventDefault();
   const palavra = campoPalavra.value.trim();
 
-  if (!palavra) {
-    erroPalavra.textContent = "Digite uma palavra base para gerar sugestões.";
+  if (!limparPalavra(palavra)) {
+    erroPalavra.textContent = "Digite uma palavra base com letras ou números.";
     listaSugestoes.innerHTML = "";
     campoPalavra.focus();
     return;
@@ -273,8 +225,9 @@ function aoGerarSugestoes(evento) {
 function alternarVisibilidade() {
   const estaOculta = campoSenha.type === "password";
   campoSenha.type = estaOculta ? "text" : "password";
-  iconeOlho.hidden = estaOculta;
-  iconeOlhoFechado.hidden = !estaOculta;
+  iconeOlho.toggleAttribute("hidden", !estaOculta);
+  iconeOlhoFechado.toggleAttribute("hidden", estaOculta);
+  botaoVisibilidade.classList.toggle("ativo", estaOculta);
   const rotulo = estaOculta ? "Esconder senha" : "Mostrar senha";
   botaoVisibilidade.setAttribute("aria-label", rotulo);
   botaoVisibilidade.title = rotulo;
@@ -283,10 +236,10 @@ function alternarVisibilidade() {
 function gerarSenhaAleatoria(tamanho = 16) {
   const todos = letrasMaiusculas + letrasMinusculas + numeros + simbolos;
   const obrigatorios =
-    caractereAleatorio(letrasMaiusculas) +
-    caractereAleatorio(letrasMinusculas) +
-    caractereAleatorio(numeros) +
-    caractereAleatorio(simbolos);
+    escolherAleatorio(letrasMaiusculas) +
+    escolherAleatorio(letrasMinusculas) +
+    escolherAleatorio(numeros) +
+    escolherAleatorio(simbolos);
   return embaralhar(obrigatorios + sequenciaAleatoria(todos, tamanho - obrigatorios.length));
 }
 
