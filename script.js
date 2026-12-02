@@ -141,7 +141,9 @@ function limparPalavra(palavra) {
   return palavra
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/[^A-Za-z0-9]/g, "");
+    .split(/\s+/)
+    .map((parte) => capitalizar(parte.replace(/[^A-Za-z0-9]/g, "")))
+    .join("");
 }
 
 const modelosDeSugestao = [
@@ -153,7 +155,7 @@ const modelosDeSugestao = [
 ];
 
 function gerarSugestoes(palavraBase) {
-  const nome = capitalizar(limparPalavra(palavraBase));
+  const nome = limparPalavra(palavraBase);
   return modelosDeSugestao.map((modelo) => modelo(nome));
 }
 
