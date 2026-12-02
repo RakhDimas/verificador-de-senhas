@@ -22,8 +22,8 @@ Acesse: https://rakhdimas.github.io/verificador-de-senhas/
 
 ### Sugestão de senhas
 - Gera 5 senhas a partir de uma palavra base (ex: um nome).
-- Combina a palavra com palavras aleatórias (animais, ações e objetos), troca letras por símbolos (a → @, o → 0, e → 3) e acrescenta números e símbolos aleatórios.
-- Cada clique gera combinações novas, das mais fáceis de lembrar às mais aleatórias.
+- Transforma a palavra em frases curtas e fáceis de lembrar, com números e símbolos (ex: `LucasComeu4Pizzas!`, `LucasTocaViolao@20h`).
+- Cada clique sorteia frases novas.
 - Cada sugestão mostra sua força avaliada.
 - Ao clicar numa sugestão, ela vai para o campo principal.
 

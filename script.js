@@ -124,20 +124,13 @@ function embaralhar(texto) {
 }
 
 /* Sugestão de senhas */
-const substituicoes = { a: "@", o: "0", e: "3", i: "1", s: "$" };
+const comidas = ["Pizzas", "Pasteis", "Coxinhas", "Pipocas", "Esfihas", "Tacos", "Brigadeiros", "Hamburgueres"];
+const atividades = ["JogaBola", "TocaViolao", "VeFilme", "Treina", "Estuda", "Dorme", "Cozinha", "Danca"];
+const lugares = ["NaPraia", "NoCinema", "NaAcademia", "NoEstadio", "NaPizzaria", "NoShow", "NoChurrasco"];
+const bichos = ["Gato", "Cachorro", "Papagaio", "Coelho", "Peixe"];
 
-const animais = ["Tigre", "Lobo", "Gato", "Coruja", "Panda", "Tubarao", "Falcao", "Raposa", "Urso", "Leao", "Pinguim", "Dragao"];
-const verbos = ["Ama", "Come", "Pula", "Voa", "Canta", "Danca", "Corre", "Sonha", "Chuta", "Desenha"];
-const coisas = ["Pizza", "Lua", "Cafe", "Foguete", "Violao", "Chuva", "Bola", "Trovao", "Estrela", "Pipoca", "Guitarra", "Cometa"];
-
-function numeroAleatorio(digitos) {
-  return sequenciaAleatoria("0123456789", digitos);
-}
-
-function substituirCaracteres(palavra) {
-  return [...palavra]
-    .map((letra) => substituicoes[letra.toLowerCase()] ?? letra)
-    .join("");
+function numeroEntre(minimo, maximo) {
+  return minimo + inteiroAleatorio(maximo - minimo + 1);
 }
 
 function capitalizar(palavra) {
@@ -152,16 +145,11 @@ function limparPalavra(palavra) {
 }
 
 const modelosDeSugestao = [
-  (nome) =>
-    nome + escolherAleatorio(verbos) + escolherAleatorio(coisas) + escolherAleatorio(simbolos) + numeroAleatorio(2),
-  (nome) =>
-    escolherAleatorio(animais) + "." + nome + "." + escolherAleatorio(coisas) + escolherAleatorio(simbolos) + numeroAleatorio(3),
-  (nome) =>
-    substituirCaracteres(nome) + escolherAleatorio(simbolos) + escolherAleatorio(animais) + numeroAleatorio(4),
-  (nome) =>
-    escolherAleatorio(coisas) + escolherAleatorio(simbolos) + nome.toLowerCase() + escolherAleatorio(simbolos) + escolherAleatorio(animais) + numeroAleatorio(2),
-  (nome) =>
-    nome.charAt(0) + escolherAleatorio(animais) + escolherAleatorio(verbos) + escolherAleatorio(coisas) + escolherAleatorio(simbolos) + numeroAleatorio(3)
+  (nome) => `${nome}Comeu${numeroEntre(2, 9)}${escolherAleatorio(comidas)}!`,
+  (nome) => `${nome}${escolherAleatorio(atividades)}@${numeroEntre(8, 22)}h`,
+  (nome) => `${nome}-${escolherAleatorio(lugares)}-${numeroEntre(2025, 2035)}`,
+  (nome) => `${nome}_Tem_${numeroEntre(2, 9)}_${escolherAleatorio(bichos)}s`,
+  (nome) => `O${escolherAleatorio(bichos)}Do${nome}Tem${numeroEntre(2, 9)}Anos!`
 ];
 
 function gerarSugestoes(palavraBase) {
