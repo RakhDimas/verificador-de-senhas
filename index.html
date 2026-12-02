@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Senha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="cabecalho">
+    <h1>Verificador de Senha</h1>
+    <p>Avalie a força da sua senha e gere sugestões mais seguras.</p>
+  </header>
+
+  <main class="conteudo">
+    <!-- Verificador de força -->
+    <section class="cartao" aria-labelledby="titulo-verificador">
+      <h2 id="titulo-verificador">Verificador de força</h2>
+
+      <label for="campo-senha" class="rotulo">Sua senha</label>
+      <div class="grupo-senha">
+        <input type="password" id="campo-senha" placeholder="Digite uma senha" autocomplete="off" spellcheck="false">
+        <button type="button" id="botao-visibilidade" class="botao-icone" aria-label="Mostrar senha" title="Mostrar senha">
+          <svg id="icone-olho" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg id="icone-olho-fechado" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19"/>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="acoes">
+        <button type="button" id="botao-aleatoria" class="botao botao-primario">Gerar senha aleatória</button>
+        <button type="button" id="botao-copiar" class="botao botao-secundario">Copiar senha</button>
+      </div>
+      <p id="mensagem-copia" class="mensagem-copia" role="status" aria-live="polite"></p>
+
+      <div class="resultado-forca">
+        <div class="barra-forca" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="barra-forca">
+          <div class="barra-preenchimento" id="barra-preenchimento"></div>
+        </div>
+        <p class="texto-forca">Força: <strong id="texto-forca">—</strong> <span id="texto-pontos"></span></p>
+      </div>
+
+      <ul class="lista-criterios" id="lista-criterios"></ul>
+    </section>
+
+    <!-- Sugestão de senhas -->
+    <section class="cartao" aria-labelledby="titulo-sugestoes">
+      <h2 id="titulo-sugestoes">Sugestão de senhas</h2>
+
+      <form id="formulario-sugestoes" class="formulario-sugestoes">
+        <label for="campo-palavra" class="rotulo">Palavra base</label>
+        <div class="grupo-palavra">
+          <input type="text" id="campo-palavra" placeholder="Ex: Joao" autocomplete="off" spellcheck="false">
+          <button type="submit" class="botao botao-primario">Gerar sugestões</button>
+        </div>
+        <p id="erro-palavra" class="erro" role="alert"></p>
+      </form>
+
+      <p class="aviso">
+        Senhas baseadas em nomes são mais fáceis de adivinhar. Prefira as sugestões com mais partes aleatórias.
+      </p>
+
+      <ul class="lista-sugestoes" id="lista-sugestoes"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Nenhuma senha é enviada ou armazenada. Tudo acontece no seu navegador.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
